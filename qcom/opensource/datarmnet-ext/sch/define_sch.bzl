@@ -6,6 +6,7 @@ def define_sch(target, variant):
     include_base = "../../../{}".format(native.package_name())
 
     ddk_module(
+        visibility = ["//msm-kernel:__pkg__"] if kernel_build_variant == "parrot_perf" else None,
         name = "{}_sch".format(kernel_build_variant),
         out = "rmnet_sch.ko",
         srcs = [
